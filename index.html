@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
+        /* Konfigurasi tema Tailwind CSS kustom */
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -38,11 +39,11 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* Custom Subtle Animations & Scrollbar */
+        /* Animasi halus & utilitas tambahan */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
@@ -56,16 +57,24 @@
         .card-hover:hover {
             transform: translateY(-6px);
         }
-        /* Custom glass effect */
+        /* Efek header kaca transparan */
         .glass-header {
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
+        }
+        /* Menyembunyikan scrollbar horizontal pada deretan tab kategori mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-600 selection:text-white transition-colors duration-300">
 
-    <!-- Toast Notification Container (Replaces alert) -->
+    <!-- Wadah Notifikasi Toast (pengganti alert) -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Modal Detail Aplikasi -->
@@ -73,12 +82,15 @@
         <div id="appModalContent" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-200">
             <div class="flex items-start justify-between gap-4 mb-5">
                 <div class="flex items-center gap-3.5">
-                    <div id="modalIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-md">
+                    <div id="modalIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-md shrink-0">
                         <i id="modalIcon" class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
                     <div>
-                        <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">Kategori</span>
-                        <h3 id="modalTitle" class="text-xl font-bold font-display text-slate-900 dark:text-white mt-1">Nama Generator</h3>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">Kategori</span>
+                            <span id="modalLevel" class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Jenjang</span>
+                        </div>
+                        <h3 id="modalTitle" class="text-xl font-bold font-display text-slate-900 dark:text-white mt-1.5">Nama Aplikasi</h3>
                     </div>
                 </div>
                 <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Tutup modal">
@@ -97,7 +109,7 @@
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <a id="modalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 transition">
-                    <span>Buka Generator Sekarang</span>
+                    <span>Buka Aplikasi Sekarang</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                 </a>
                 <button id="modalCopyBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm transition">
@@ -108,10 +120,10 @@
         </div>
     </div>
 
-    <!-- Header / Navbar -->
+    <!-- Header / Navigasi Utama -->
     <header class="sticky top-0 z-40 glass-header bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
+            <!-- Logo Brand -->
             <a href="#" class="flex items-center gap-3 group">
                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-bolt-lightning text-lg"></i>
@@ -125,38 +137,38 @@
                 </div>
             </a>
 
-            <!-- Desktop Navigation Links -->
+            <!-- Navigasi Desktop -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
                 <a href="#beranda" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Beranda</a>
-                <a href="#katalog" class="hover:text-brand-600 dark:hover:text-brand-400 transition">12 Generator</a>
+                <a href="#katalog" class="hover:text-brand-600 dark:hover:text-brand-400 transition"><span id="navAppCount">18</span> Aplikasi</a>
                 <a href="#alur-kerja" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Alur Administrasi</a>
                 <a href="#kreator" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Profil Inovator</a>
             </nav>
 
-            <!-- Action Buttons -->
+            <!-- Tombol Aksi Header -->
             <div class="flex items-center gap-2.5">
-                <!-- Theme Toggle -->
+                <!-- Toggle Mode Gelap/Terang -->
                 <button id="themeToggle" onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Ganti Tema Tampilan" title="Ganti Mode Terang/Gelap">
                     <i id="themeIcon" class="fa-solid fa-moon"></i>
                 </button>
 
-                <!-- Contact Creator Button -->
+                <!-- Tombol Hubungi Kreator -->
                 <a href="https://wa.me/6281351767574?text=Halo%20Bapak%20Abdul%20Rahmat%2C%20saya%20menggunakan%20aplikasi%20GEN%20KEREN%20dan%20ingin%20bertanya%2Fberdiskusi." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-emerald-600/20 transition">
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span>Hubungi Kreator</span>
                 </a>
 
-                <!-- Mobile Menu Button -->
+                <!-- Tombol Menu Mobile -->
                 <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Buka Menu">
                     <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
+        <!-- Dropdown Menu Mobile -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2">
             <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
-            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Katalog 12 Generator</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Katalog 18 Aplikasi & Generator</a>
             <a href="#alur-kerja" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Alur Administrasi Guru</a>
             <a href="#kreator" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Profil Inovator</a>
             <div class="pt-2">
@@ -168,19 +180,19 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Bagian Hero -->
     <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
-        <!-- Decorative Background Blobs -->
+        <!-- Efek Latar Belakang Dekoratif -->
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-500/15 dark:bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute top-1/3 -right-24 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Left Column: Hero Text -->
+                <!-- Kolom Kiri: Teks Utama Hero -->
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/80 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
-                        <span>Inovasi Administrasi Pembelajaran Otomatis</span>
+                        <span>Inovasi Administrasi Pembelajaran • PAUD, SD, SMP & SMA</span>
                     </div>
 
                     <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-6">
@@ -188,14 +200,14 @@
                     </h1>
 
                     <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                        Platform terpadu berisi <strong>12 Generator Cerdas Berbasis AI</strong> untuk membantu pendidik menyusun dokumen KOSP, RME (Rencana Minggu Efektif), ATP, Prota/Prosem, RPP Mendalam, STEM, LKPD, Asesmen HOTS, hingga Olah Nilai Rapor secara cepat, sistematis, dan bermutu.
+                        Platform terpadu berisi <strong>18 Aplikasi & Generator Cerdas</strong> untuk membantu pendidik jenjang <strong>PAUD, SD, SMP, hingga SMA</strong> menyusun KOSP, RME, ATP, Prota/Prosem, RPP Mendalam, STEM, LKPD, Asesmen HOTS, Perangkat PAUD, Ruang Kelas, hingga Olah Nilai & Rapor secara cepat dan bermutu.
                     </p>
 
-                    <!-- Creator Mini Attribution Badge -->
+                    <!-- Lencana Kreator -->
                     <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3.5 p-3 pr-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm mb-8">
-                        <img 
-                            src="https://i.imgur.com/YbvvB0o.jpeg" 
-                            alt="Abdul Rahmat, S.Pd" 
+                        <img
+                            src="https://i.imgur.com/YbvvB0o.jpeg"
+                            alt="Abdul Rahmat, S.Pd"
                             referrerpolicy="no-referrer"
                             onerror="this.onerror=null;this.src='https://placehold.co/100x100/4f46e5/ffffff?text=AR';"
                             class="w-12 h-12 rounded-xl object-cover object-top border-2 border-brand-500 shadow-sm"
@@ -206,11 +218,11 @@
                         </div>
                     </div>
 
-                    <!-- CTA Buttons -->
+                    <!-- Tombol CTA -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                         <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-xl shadow-brand-600/25 hover:-translate-y-0.5 transition">
                             <i class="fa-solid fa-rocket"></i>
-                            <span>Mulai Gunakan Generator</span>
+                            <span>Mulai Gunakan Aplikasi</span>
                         </a>
                         <a href="#alur-kerja" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 font-semibold text-base transition">
                             <i class="fa-solid fa-route text-brand-500"></i>
@@ -219,10 +231,9 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Visual Interactive Showcase Card -->
+                <!-- Kolom Kanan: Kartu Ringkasan Ekosistem -->
                 <div class="lg:col-span-5">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <!-- Main Dashboard Preview Card -->
                         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-2xl relative z-10">
                             <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
                                 <div class="flex items-center gap-2.5">
@@ -230,61 +241,80 @@
                                     <span class="w-3 h-3 rounded-full bg-amber-500"></span>
                                     <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                                     <span class="ml-2 text-xs font-semibold text-slate-400">Ekosistem GEN KEREN</span>
-                                </div>
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">12 Aplikasi Aktif</span>
+                                <span id="heroActiveBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">18 Aplikasi Aktif</span>
+                            </div>
+                                <span id="heroActiveBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">17 Aplikasi Aktif</span>
                             </div>
 
-                            <!-- 3 Pillar Preview -->
-                            <div class="space-y-3.5">
-                                <div onclick="filterByCategory('perencanaan'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-950/50 border border-slate-200/60 dark:border-slate-700/60 transition flex items-center gap-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg shrink-0 shadow-md shadow-blue-600/20 group-hover:scale-105 transition">
+                            <!-- 4 Pilar Utama -->
+                            <div class="space-y-3">
+                                <div onclick="filterByCategory('perencanaan'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-950/50 border border-slate-200/60 dark:border-slate-700/60 transition flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-base shrink-0 shadow-md shadow-blue-600/20 group-hover:scale-105 transition">
                                         <i class="fa-solid fa-compass-drafting"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center justify-between">
-                                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">1. Perencanaan Kurikulum</h3>
-                                            <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">5 Alat</span>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">1. Perencanaan Kurikulum</h3>
+                                            <span id="pillarCountPerencanaan" class="text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0">5 Alat</span>
                                         </div>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">KOSP, RME, ATP, Prota Prosem & KKTP Otomatis</p>
                                     </div>
                                 </div>
 
-                                <div onclick="filterByCategory('perangkat'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-950/50 border border-slate-200/60 dark:border-slate-700/60 transition flex items-center gap-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-lg shrink-0 shadow-md shadow-purple-600/20 group-hover:scale-105 transition">
+                                <div onclick="filterByCategory('perangkat'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-950/50 border border-slate-200/60 dark:border-slate-700/60 transition flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-base shrink-0 shadow-md shadow-purple-600/20 group-hover:scale-105 transition">
                                         <i class="fa-solid fa-book-open-reader"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center justify-between">
-                                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">2. RPP & Perangkat Ajar</h3>
-                                            <span class="text-xs font-semibold text-purple-600 dark:text-purple-400">4 Alat</span>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">2. RPP & Perangkat Ajar</h3>
+                                            <span id="pillarCountPerangkat" class="text-xs font-semibold text-purple-600 dark:text-purple-400 shrink-0">4 Alat</span>
                                         </div>
                                         <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">RPP Mendalam, STEM, Kokurikuler & LKPD</p>
                                     </div>
                                 </div>
 
-                                <div onclick="filterByCategory('evaluasi'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-950/50 border border-slate-200/60 dark:border-slate-700/60 transition flex items-center gap-4">
-                                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0 shadow-md shadow-emerald-600/20 group-hover:scale-105 transition">
+                                <div onclick="filterByCategory('evaluasi'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-brand-50 dark:hover:bg-brand-950/50 border border-slate-200/60 dark:border-slate-700/60 transition flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0 shadow-md shadow-emerald-600/20 group-hover:scale-105 transition">
                                         <i class="fa-solid fa-chart-pie"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center justify-between">
-                                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">3. Asesmen, Jurnal & Rapor</h3>
-                                            <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">3 Alat</span>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">3. Asesmen, Jurnal & Nilai</h3>
+                                            <span id="pillarCountEvaluasi" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">5 Alat</span>
                                         </div>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Asesmen HOTS, Jurnal KBM & Olah Nilai Rapor</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">HOTS, Jurnal, Rapor, Olah Nilai & Ruang Kelas</p>
+                                    </div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">HOTS, Jurnal KBM, Rapor & Olah Nilai SMP/SMA</p>
+                                    </div>
+                                </div>
+
+                                <div onclick="filterByCategory('paud'); document.getElementById('katalog').scrollIntoView({behavior: 'smooth'});" class="cursor-pointer group p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100/70 dark:hover:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/50 transition flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center text-base shrink-0 shadow-md shadow-rose-500/20 group-hover:scale-105 transition">
+                                        <i class="fa-solid fa-shapes"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition truncate">4. Khusus Jenjang PAUD</h3>
+                                                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-rose-500 text-white shrink-0">Baru</span>
+                                            </div>
+                                            <span id="pillarCountPaud" class="text-xs font-semibold text-rose-600 dark:text-rose-400 shrink-0">4 Alat</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Perencanaan, Kokurikuler, Asesmen & Rapor PAUD</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Quick Highlight Footer inside Card -->
-                            <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-center">
+                            <!-- Statistik Ringkas -->
+                            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-center">
                                 <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/40">
-                                    <p class="font-display font-extrabold text-lg sm:text-xl text-brand-600 dark:text-brand-400">12+</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Generator AI</p>
+                                    <p id="statTotalApps" class="font-display font-extrabold text-lg sm:text-xl text-brand-600 dark:text-brand-400">18</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Aplikasi AI & Web</p>
                                 </div>
                                 <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/40">
-                                    <p class="font-display font-extrabold text-lg sm:text-xl text-emerald-600 dark:text-emerald-400">90%</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Hemat Waktu</p>
+                                    <p class="font-display font-extrabold text-lg sm:text-xl text-emerald-600 dark:text-emerald-400">4 Jenjang</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">PAUD – SMA</p>
                                 </div>
                                 <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/40">
                                     <p class="font-display font-extrabold text-lg sm:text-xl text-amber-600 dark:text-amber-400">24/7</p>
@@ -298,87 +328,91 @@
         </div>
     </section>
 
-    <!-- Main Catalog Section: 12 Generators -->
+    <!-- Katalog Utama Aplikasi & Generator -->
     <section id="katalog" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
+            <!-- Judul Seksi -->
             <div class="text-center max-w-3xl mx-auto mb-10">
                 <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300">Katalog Aplikasi Lengkap</span>
                 <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mt-3 mb-3">
-                    Pilih Generator Administrasi Pembelajaran
+                    Pilih Aplikasi & Generator Pembelajaran
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                    Klik tombol <strong>"Buka Aplikasi"</strong> pada masing-masing kartu di bawah ini untuk langsung membuat dokumen pembelajaran secara otomatis.
+                    Klik tombol <strong>"Buka Aplikasi"</strong> pada masing-masing kartu untuk menyusun perangkat ajar atau mengolah nilai peserta didik secara otomatis.
                 </p>
             </div>
 
-            <!-- Search & Category Filter Bar -->
+            <!-- Bilah Pencarian & Filter Kategori -->
             <div class="bg-slate-50 dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-slate-800 mb-8 shadow-sm">
                 <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-                    <!-- Category Pills -->
+                    <!-- Tombol Filter Kategori -->
                     <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="categoryButtons">
                         <button onclick="filterByCategory('semua')" data-cat="semua" class="cat-btn active-cat shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-brand-600 text-white shadow-md shadow-brand-600/20">
                             <i class="fa-solid fa-layer-group"></i>
-                            <span>Semua (12)</span>
+                            <span>Semua (<span data-count="semua">18</span>)</span>
                         </button>
                         <button onclick="filterByCategory('perencanaan')" data-cat="perencanaan" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400">
                             <i class="fa-solid fa-compass-drafting text-blue-500"></i>
-                            <span>Perencanaan (5)</span>
+                            <span>Perencanaan (<span data-count="perencanaan">5</span>)</span>
                         </button>
                         <button onclick="filterByCategory('perangkat')" data-cat="perangkat" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400">
                             <i class="fa-solid fa-book-open-reader text-purple-500"></i>
-                            <span>RPP & Modul (4)</span>
+                            <span>RPP & Modul (<span data-count="perangkat">4</span>)</span>
                         </button>
                         <button onclick="filterByCategory('evaluasi')" data-cat="evaluasi" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400">
                             <i class="fa-solid fa-chart-line text-emerald-500"></i>
-                            <span>Asesmen & Rapor (3)</span>
+                            <span>Asesmen & Rapor (<span data-count="evaluasi">5</span>)</span>
+                        </button>
+                        <button onclick="filterByCategory('paud')" data-cat="paud" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-rose-400">
+                            <i class="fa-solid fa-shapes text-rose-500"></i>
+                            <span>Jenjang PAUD (<span data-count="paud">4</span>)</span>
                         </button>
                         <button onclick="filterByCategory('favorit')" data-cat="favorit" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400">
                             <i class="fa-solid fa-star text-amber-500"></i>
-                            <span>Favorit <span id="favCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs">0</span></span>
+                            <span>Favorit <span id="favCountBadge" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs">0</span></span>
                         </button>
                     </div>
 
-                    <!-- Search Input -->
-                    <div class="relative w-full lg:w-80">
+                    <!-- Kolom Pencarian -->
+                    <div class="relative w-full lg:w-72 shrink-0">
                         <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                         <input
                             id="searchInput"
                             type="text"
                             oninput="handleSearch(this.value)"
-                            placeholder="Cari RPP, ATP, LKPD, Rapor..."
+                            placeholder="Cari Ruang Kelas, PAUD, SMP/SMA..."
                             class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
                         >
-                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Hapus pencarian">
                             <i class="fa-solid fa-circle-xmark"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Cards Grid Container -->
+            <!-- Grid Kartu Aplikasi -->
             <div id="generatorGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated dynamically by JavaScript -->
+                <!-- Diisi secara dinamis oleh JavaScript -->
             </div>
 
-            <!-- Empty State when search/filter returns no result -->
+            <!-- Status Kosong jika hasil pencarian/filter nihil -->
             <div id="emptyState" class="hidden text-center py-14 px-4 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-800">
                 <div class="w-16 h-16 rounded-2xl bg-slate-200/70 dark:bg-slate-800 text-slate-500 mx-auto flex items-center justify-center text-2xl mb-4">
                     <i class="fa-solid fa-folder-open"></i>
                 </div>
-                <h3 class="font-display font-bold text-lg text-slate-800 dark:text-slate-200 mb-1">Tidak Ada Generator Ditemukan</h3>
+                <h3 class="font-display font-bold text-lg text-slate-800 dark:text-slate-200 mb-1">Tidak Ada Aplikasi Ditemukan</h3>
                 <p id="emptyStateMsg" class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-5">
                     Coba gunakan kata kunci pencarian lain atau tampilkan kembali seluruh kategori aplikasi.
                 </p>
                 <button onclick="resetFilters()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
                     <i class="fa-solid fa-rotate-left"></i>
-                    <span>Tampilkan Semua Generator</span>
+                    <span>Tampilkan Semua Aplikasi</span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Recommended Teacher Workflow Section -->
+    <!-- Panduan Alur Kerja Guru -->
     <section id="alur-kerja" class="py-16 sm:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
@@ -391,8 +425,8 @@
                 </p>
             </div>
 
-            <!-- 4-Stage Roadmap -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Roadmap 4 Tahap Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
                 <!-- Tahap 1 -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm relative flex flex-col justify-between">
                     <div>
@@ -402,63 +436,7 @@
                         </div>
                         <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Pondasi & Perencanaan</h3>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Awali semester dengan menyusun KOSP, menghitung Rencana Minggu Efektif (RME), serta memetakan ATP dan Prota/Prosem.
-                        </p>
-                    </div>
-                    <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <a href="https://gemini.google.com/share/e51ee6959693" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>1. Generator KOSP</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-blue-500"></i>
-                        </a>
-                        <a href="https://gemini.google.com/share/de291f01282b?skid=c3e2dc2f-c600-4857-b452-491f3e99a4ed" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>2. Generator RME (Minggu Efektif)</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-blue-500"></i>
-                        </a>
-                        <a href="https://gemini.google.com/share/986387f59f61" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>3. Generator ATP & Prota Prosem</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-blue-500"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Tahap 2 -->
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm relative flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">Tahap 02</span>
-                            <i class="fa-solid fa-chalkboard-user text-purple-500 text-xl"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Desain RPP & Modul</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Tetapkan kriteria ketercapaian (KKTP) lalu susun skenario pembelajaran mendalam, berbasis STEM, maupun kokurikuler.
-                        </p>
-                    </div>
-                    <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <a href="https://gemini.google.com/share/09f46f5a37d0" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-purple-50 dark:hover:bg-purple-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>4. Generator KKTP</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-purple-500"></i>
-                        </a>
-                        <a href="https://share.gemini.google/a3z7VYqQa2Qh" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-purple-50 dark:hover:bg-purple-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>5. RPP Mendalam / STEM</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-purple-500"></i>
-                        </a>
-                        <a href="https://gemini.google.com/share/b84001d86518" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-purple-50 dark:hover:bg-purple-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>6. RPP Kokurikuler Otomatis</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-purple-500"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Tahap 3 -->
-                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm relative flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">Tahap 03</span>
-                            <i class="fa-solid fa-file-pen text-amber-500 text-xl"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Pelaksanaan & Aktivitas</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Siapkan Lembar Kerja Peserta Didik (LKPD) yang interaktif dan dokumentasikan kegiatan harian di Jurnal KBM.
+                            Siapkan Lembar Kerja Peserta Didik (LKPD) yang interaktif, dokumentasikan Jurnal KBM, serta kelola aktivitas kelas di Ruang Kelas.
                         </p>
                     </div>
                     <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -468,6 +446,10 @@
                         </a>
                         <a href="https://gemini.google.com/share/6f58e851996f" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-amber-50 dark:hover:bg-amber-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
                             <span>8. Generator Jurnal KBM</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-amber-500"></i>
+                        </a>
+                        <a href="https://belajarituseru39-gif.github.io/ruang_kelas/#dashboard" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-amber-50 dark:hover:bg-amber-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                            <span>9. Ruang Kelas SD / Wali Kelas</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-amber-500"></i>
                         </a>
                     </div>
@@ -482,38 +464,94 @@
                         </div>
                         <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Evaluasi & Pelaporan</h3>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                            Uji pemahaman siswa menggunakan soal-soal berorientasi HOTS dan olah nilai akhir secara akurat menjadi rapor.
+                            Uji pemahaman siswa menggunakan soal HOTS dan olah nilai akhir rapor secara akurat untuk jenjang SD hingga SMP/SMA.
                         </p>
                     </div>
                     <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                         <a href="https://gemini.google.com/share/5bd6038fc497" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>9. Generator Asesmen HOTS</span>
+                            <span>10. Generator Asesmen HOTS</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-emerald-500"></i>
                         </a>
                         <a href="https://gemini.google.com/share/a56cb3714d85" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
-                            <span>10. Generator Olah Nilai Rapor</span>
+                            <span>11. Olah Nilai Rapor (SD)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-emerald-500"></i>
+                        </a>
+                        <a href="https://belajarituseru39-gif.github.io/ruang-kelas-v2/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                            <span>12. Olah Nilai SMP/SMA (Web)</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[11px] text-emerald-500"></i>
                         </a>
                     </div>
                 </div>
             </div>
+
+            <!-- Paket Khusus Alur Jenjang PAUD -->
+            <div class="bg-gradient-to-r from-rose-50 via-amber-50/70 to-orange-50 dark:from-rose-950/30 dark:via-slate-900 dark:to-amber-950/20 rounded-3xl p-6 sm:p-8 border border-rose-200/80 dark:border-rose-900/50 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center text-xl shadow-md shrink-0">
+                            <i class="fa-solid fa-shapes"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500 text-white">Alur Khusus PAUD</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1">Paket Lengkap Aplikasi Pembelajaran Jenjang PAUD</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                        Rangkaian aplikasi terpadu dari perencanaan bermain-belajar, kegiatan kokurikuler, asesmen autentik, hingga aplikasi web rapor PAUD.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <a href="https://gemini.google.com/share/daef70007807b426eeee551bf5a27319?skid=deee4948-64d1-407a-9389-448570f3ce21" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/70 dark:border-slate-800 hover:border-rose-400 hover:shadow-md transition group">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition truncate">Perencanaan Pembelajaran</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-rose-500 shrink-0"></i>
+                    </a>
+
+                    <a href="https://gemini.google.com/share/b44defcf6cdad251bf814bcd4c597324?skid=e14d245d-92e3-4cf0-b7ca-28fba2d8ced4" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/70 dark:border-slate-800 hover:border-amber-400 hover:shadow-md transition group">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition truncate">Perencanaan Kokurikuler</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-amber-500 shrink-0"></i>
+                    </a>
+
+                    <a href="https://gemini.google.com/share/a9139142abea60f3310eead858b088c5?skid=56895fc1-d6fb-42a0-aae6-8d86c3c90ea1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/70 dark:border-slate-800 hover:border-violet-400 hover:shadow-md transition group">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition truncate">Asesmen Pembelajaran</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-violet-500 shrink-0"></i>
+                    </a>
+
+                    <a href="https://belajarituseru39-gif.github.io/rapor-paud/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/70 dark:border-slate-800 hover:border-emerald-400 hover:shadow-md transition group">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition truncate">Olah Nilai & Rapor PAUD</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-500 shrink-0"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Creator / Innovator Spotlight Section -->
+    <!-- Bagian Profil Kreator / Inovator -->
     <section id="kreator" class="py-16 bg-gradient-to-br from-brand-900 via-slate-900 to-indigo-950 text-white relative overflow-hidden">
-        <!-- Decorative SVG grid pattern -->
+        <!-- Pola Titik Dekoratif -->
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Avatar / Badge Column -->
+                    <!-- Kolom Foto Kreator -->
                     <div class="lg:col-span-4 flex flex-col items-center text-center">
                         <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-tr from-amber-400 via-orange-500 to-rose-500 p-1.5 shadow-2xl mb-5 relative group">
-                            <img 
-                                src="https://i.imgur.com/YbvvB0o.jpeg" 
-                                alt="Foto Abdul Rahmat, S.Pd - Kreator GEN KEREN" 
+                            <img
+                                src="https://i.imgur.com/YbvvB0o.jpeg"
+                                alt="Foto Abdul Rahmat, S.Pd - Kreator GEN KEREN"
                                 referrerpolicy="no-referrer"
                                 onerror="this.onerror=null;this.src='https://placehold.co/300x300/1e293b/fbbf24?text=Abdul+Rahmat';"
                                 class="w-full h-full rounded-[20px] object-cover object-top shadow-inner group-hover:scale-[1.02] transition-transform duration-300"
@@ -529,7 +567,7 @@
                         <p class="text-sm text-indigo-200 font-medium mt-1">SD Negeri 011 Balikpapan Tengah</p>
                     </div>
 
-                    <!-- Bio & Contact Info Column -->
+                    <!-- Kolom Biodata & Kontak -->
                     <div class="lg:col-span-8 text-center lg:text-left">
                         <div class="inline-flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-3">
                             <i class="fa-solid fa-quote-left"></i>
@@ -539,10 +577,10 @@
                             "Mempermudah Administrasi Guru agar Energi Terbaik Tercurah Sepenuhnya bagi Murid di Kelas."
                         </h2>
                         <p class="text-indigo-100/90 text-sm sm:text-base leading-relaxed mb-6">
-                            <strong>GEN KEREN</strong> lahir dari kebutuhan nyata para pendidik akan perangkat administrasi pembelajaran yang cepat, akurat, dan relevan dengan perkembangan kurikulum terkini. Melalui 12 generator otomatis ini, diharapkan beban administratif guru berkurang drastis sehingga kualitas interaksi pembelajaran bersama peserta didik semakin optimal.
+                            <strong>GEN KEREN</strong> lahir dari kebutuhan nyata para pendidik akan perangkat administrasi pembelajaran yang cepat, akurat, dan relevan dengan perkembangan kurikulum terkini. Melalui 18 aplikasi dan generator otomatis lintas jenjang (PAUD, SD, SMP, hingga SMA), diharapkan beban administratif guru berkurang drastis sehingga kualitas interaksi pembelajaran bersama peserta didik semakin optimal.
                         </p>
 
-                        <!-- Contact Details Cards -->
+                        <!-- Kartu Informasi Kontak -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-left">
                             <div class="p-4 rounded-2xl bg-white/10 border border-white/10 flex items-center gap-3.5">
                                 <div class="w-11 h-11 rounded-xl bg-brand-500/30 text-brand-200 flex items-center justify-center text-lg shrink-0">
@@ -570,7 +608,7 @@
                             </div>
                         </div>
 
-                        <!-- Direct Action Buttons -->
+                        <!-- Tombol Aksi Kontak & Bagikan -->
                         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
                             <a href="https://wa.me/6281351767574?text=Halo%20Bapak%20Abdul%20Rahmat%2C%20terima%20kasih%20atas%20inovasi%20aplikasi%20GEN%20KEREN." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition">
                                 <i class="fa-brands fa-whatsapp text-base"></i>
@@ -578,7 +616,7 @@
                             </a>
                             <button onclick="copyAllLinks()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/20 transition">
                                 <i class="fa-solid fa-share-nodes"></i>
-                                <span>Salin Daftar Semua Link Aplikasi</span>
+                                <span>Salin Daftar Semua Link (<span id="copyAllCount">18</span>)</span>
                             </button>
                         </div>
                     </div>
@@ -591,7 +629,7 @@
     <footer class="bg-white dark:bg-slate-950 border-t border-slate-200/80 dark:border-slate-800/80 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white text-sm">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white text-sm shrink-0">
                     <i class="fa-solid fa-bolt-lightning"></i>
                 </div>
                 <div>
@@ -605,16 +643,23 @@
         </div>
     </footer>
 
-    <!-- Application Logic & Data -->
+    <!-- Logika & Data Aplikasi -->
     <script>
-        // Complete Data of the 12 Generators provided by Abdul Rahmat, S.Pd
+        /**
+         * Daftar lengkap 18 aplikasi & generator GEN KEREN.
+         * Mencakup: 12 generator awal + 3 generator pembelajaran PAUD + 3 aplikasi web pengelolaan kelas & nilai/rapor.
+         */
         const generatorsData = [
+            // --- KATEGORI PERENCANAAN (5) ---
             {
                 id: 'kosp',
                 step: '01',
                 title: 'Generator KOSP Otomatis',
                 category: 'perencanaan',
                 categoryLabel: 'Perencanaan Kurikulum',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'kurikulum operasional satuan pendidikan visi misi ksp',
                 url: 'https://gemini.google.com/share/e51ee6959693',
                 icon: 'fa-solid fa-building-columns',
                 colorClass: 'from-blue-600 to-indigo-600',
@@ -632,6 +677,9 @@
                 title: 'Generator RME Otomatis',
                 category: 'perencanaan',
                 categoryLabel: 'Perencanaan Kurikulum',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'rencana minggu efektif kalender pendidikan alokasi jam jp',
                 url: 'https://gemini.google.com/share/de291f01282b?skid=c3e2dc2f-c600-4857-b452-491f3e99a4ed',
                 icon: 'fa-solid fa-calendar-days',
                 colorClass: 'from-blue-500 to-cyan-600',
@@ -649,6 +697,9 @@
                 title: 'Generator ATP Otomatis',
                 category: 'perencanaan',
                 categoryLabel: 'Perencanaan Kurikulum',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'alur tujuan pembelajaran capaian pembelajaran cp tp fase',
                 url: 'https://gemini.google.com/share/986387f59f61',
                 icon: 'fa-solid fa-route',
                 colorClass: 'from-sky-500 to-blue-600',
@@ -666,6 +717,9 @@
                 title: 'Generator KKTP Otomatis',
                 category: 'perencanaan',
                 categoryLabel: 'Perencanaan Kurikulum',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'kriteria ketercapaian tujuan pembelajaran rubrik interval nilai',
                 url: 'https://gemini.google.com/share/09f46f5a37d0',
                 icon: 'fa-solid fa-bullseye',
                 colorClass: 'from-indigo-600 to-blue-700',
@@ -683,6 +737,9 @@
                 title: 'Generator Prota Prosem Otomatis',
                 category: 'perencanaan',
                 categoryLabel: 'Perencanaan Kurikulum',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'program tahunan program semester ganjil genap alokasi waktu',
                 url: 'https://gemini.google.com/share/d4677ba0921b',
                 icon: 'fa-solid fa-calendar-check',
                 colorClass: 'from-cyan-600 to-blue-600',
@@ -694,12 +751,17 @@
                     'Format tabel rapi siap cetak untuk pemberkasan guru'
                 ]
             },
+
+            // --- KATEGORI RPP & PERANGKAT AJAR (4) ---
             {
                 id: 'lkpd',
                 step: '06',
                 title: 'Generator LKPD Otomatis',
                 category: 'perangkat',
                 categoryLabel: 'RPP & Perangkat Ajar',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'lembar kerja peserta didik siswa aktivitas diskusi kelompok',
                 url: 'https://share.gemini.google/NYg81hoDCbS4',
                 icon: 'fa-solid fa-file-signature',
                 colorClass: 'from-fuchsia-600 to-pink-600',
@@ -717,6 +779,9 @@
                 title: 'Generator RPP Mendalam Otomatis',
                 category: 'perangkat',
                 categoryLabel: 'RPP & Perangkat Ajar',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'modul ajar deep learning mindful meaningful joyful rpm',
                 url: 'https://share.gemini.google/a3z7VYqQa2Qh',
                 icon: 'fa-solid fa-brain',
                 colorClass: 'from-purple-600 to-indigo-600',
@@ -729,28 +794,14 @@
                 ]
             },
             {
-                id: 'asesmen-hots',
-                step: '08',
-                title: 'Generator Asesmen HOTS',
-                category: 'evaluasi',
-                categoryLabel: 'Asesmen & Rapor',
-                url: 'https://gemini.google.com/share/5bd6038fc497',
-                icon: 'fa-solid fa-lightbulb',
-                colorClass: 'from-amber-500 to-orange-600',
-                badgeBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300',
-                description: 'Membuat instrumen soal Asesmen Berpikir Tingkat Tinggi (HOTS - Level C4, C5, C6) lengkap dengan kisi-kisi, stimulus, dan kunci jawaban.',
-                features: [
-                    'Dilengkapi bacaan/kasus stimulus yang kontekstual & literat',
-                    'Kisi-kisi soal, level kognitif, dan pembahasan lengkap',
-                    'Mendukung format Pilihan Ganda, PG Kompleks, dan Uraian'
-                ]
-            },
-            {
                 id: 'rpp-kokurikuler',
-                step: '09',
+                step: '08',
                 title: 'Generator RPP Kokurikuler Otomatis',
                 category: 'perangkat',
                 categoryLabel: 'RPP & Perangkat Ajar',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'projek penguatan karakter p5 lintas disiplin profil lulusan',
                 url: 'https://gemini.google.com/share/b84001d86518',
                 icon: 'fa-solid fa-people-group',
                 colorClass: 'from-rose-500 to-pink-600',
@@ -764,10 +815,13 @@
             },
             {
                 id: 'rpp-stem',
-                step: '10',
+                step: '09',
                 title: 'Generator RPP STEM Otomatis',
                 category: 'perangkat',
                 categoryLabel: 'RPP & Perangkat Ajar',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'science technology engineering mathematics edp eksperimen',
                 url: 'https://share.gemini.google/tKqTYfq7MBZ4',
                 icon: 'fa-solid fa-atom',
                 colorClass: 'from-teal-500 to-emerald-600',
@@ -779,12 +833,37 @@
                     'Mendorong kreativitas eksperimen dan pembuatan karya'
                 ]
             },
+
+            // --- KATEGORI ASESMEN, JURNAL & RAPOR (5) ---
+            {
+                id: 'asesmen-hots',
+                step: '10',
+                title: 'Generator Asesmen HOTS',
+                category: 'evaluasi',
+                categoryLabel: 'Asesmen & Rapor',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'soal evaluasi kisi-kisi c4 c5 c6 pilihan ganda uraian stimulus',
+                url: 'https://gemini.google.com/share/5bd6038fc497',
+                icon: 'fa-solid fa-lightbulb',
+                colorClass: 'from-amber-500 to-orange-600',
+                badgeBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300',
+                description: 'Membuat instrumen soal Asesmen Berpikir Tingkat Tinggi (HOTS - Level C4, C5, C6) lengkap dengan kisi-kisi, stimulus, dan kunci jawaban.',
+                features: [
+                    'Dilengkapi bacaan/kasus stimulus yang kontekstual & literat',
+                    'Kisi-kisi soal, level kognitif, dan pembahasan lengkap',
+                    'Mendukung format Pilihan Ganda, PG Kompleks, dan Uraian'
+                ]
+            },
             {
                 id: 'jurnal-kbm',
                 step: '11',
                 title: 'Generator Jurnal KBM Otomatis',
                 category: 'evaluasi',
                 categoryLabel: 'Asesmen & Rapor',
+                level: 'Umum / SD',
+                appType: 'AI Generator',
+                keywords: 'jurnal mengajar harian guru absensi kehadiran refleksi',
                 url: 'https://gemini.google.com/share/6f58e851996f',
                 icon: 'fa-solid fa-book-bookmark',
                 colorClass: 'from-emerald-600 to-green-600',
@@ -802,6 +881,9 @@
                 title: 'Generator Olah Nilai Rapor',
                 category: 'evaluasi',
                 categoryLabel: 'Asesmen & Rapor',
+                level: 'SD / Umum',
+                appType: 'AI Generator',
+                keywords: 'rapor e-rapor deskripsi capaian formatif sumatif nilai akhir',
                 url: 'https://gemini.google.com/share/a56cb3714d85',
                 icon: 'fa-solid fa-chart-column',
                 colorClass: 'from-green-600 to-teal-600',
@@ -812,31 +894,214 @@
                     'Generator deskripsi capaian tertinggi dan capaian terendah otomatis',
                     'Mempercepat pengisian e-Rapor tanpa pusing merangkai kalimat'
                 ]
+            },
+            {
+                id: 'olah-nilai-smp-sma',
+                step: '13',
+                title: 'Aplikasi Pengolahan Nilai SMP/SMA',
+                category: 'evaluasi',
+                categoryLabel: 'Asesmen & Rapor',
+                level: 'SMP / SMA',
+                appType: 'Web App',
+                isNew: true,
+                keywords: 'ruang kelas v2 nilai smp sma smk rapor leger absensi rekap',
+                url: 'https://belajarituseru39-gif.github.io/ruang-kelas-v2/',
+                icon: 'fa-solid fa-graduation-cap',
+                colorClass: 'from-emerald-500 to-cyan-600',
+                badgeBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
+                description: 'Aplikasi web interaktif Ruang Kelas v2 untuk membantu guru jenjang SMP, SMA, maupun SMK mengelola daftar nilai, asesmen, dan rekap hasil belajar siswa.',
+                features: [
+                    'Antarmuka web modern yang praktis diakses dari laptop maupun ponsel',
+                    'Pengelolaan nilai formatif, sumatif, dan rekap akhir per kelas',
+                    'Memudahkan pemantauan capaian belajar siswa SMP/SMA secara terstruktur'
+                ]
+            },
+            {
+                id: 'ruang-kelas',
+                step: '14',
+                title: 'Aplikasi Ruang Kelas',
+                category: 'evaluasi',
+                categoryLabel: 'Asesmen & Rapor',
+                level: 'SD • SMP/SMA',
+                appType: 'Web App',
+                isNew: true,
+                keywords: 'ruang kelas dashboard guru kelas sd wali kelas smp sma smk administrasi manajemen kelas',
+                url: 'https://belajarituseru39-gif.github.io/ruang_kelas/#dashboard',
+                icon: 'fa-solid fa-chalkboard',
+                colorClass: 'from-cyan-500 to-indigo-600',
+                badgeBg: 'bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300',
+                description: 'Aplikasi web Ruang Kelas dengan tampilan dasbor terpadu yang dapat digunakan oleh guru kelas SD maupun wali kelas SMP/SMA untuk mengelola administrasi dan aktivitas kelas.',
+                features: [
+                    'Dirancang bagi guru kelas SD serta wali kelas SMP/SMA',
+                    'Tampilan dasbor terpadu untuk pengelolaan kelas harian',
+                    'Berbasis web sehingga praktis diakses melalui laptop maupun ponsel'
+                ]
+            },
+
+            // --- KATEGORI JENJANG PAUD (4) ---
+            {
+                id: 'paud-perencanaan',
+                step: '15',
+                title: 'Perencanaan Pembelajaran PAUD',
+                category: 'paud',
+                categoryLabel: 'Jenjang PAUD',
+                level: 'PAUD / TK',
+                appType: 'AI Generator',
+                isNew: true,
+                keywords: 'paud tk kb ra rpph rppm modul ajar bermain belajar perencanaan',
+                url: 'https://gemini.google.com/share/daef70007807b426eeee551bf5a27319?skid=deee4948-64d1-407a-9389-448570f3ce21',
+                icon: 'fa-solid fa-shapes',
+                colorClass: 'from-rose-500 to-orange-500',
+                badgeBg: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300',
+                description: 'Generator khusus pendidik PAUD untuk menyusun perencanaan pembelajaran (modul ajar/RPPM/RPPH) yang menyenangkan, kontekstual, dan berpusat pada anak.',
+                features: [
+                    'Selaras dengan 3 elemen Capaian Pembelajaran Fase Fondasi PAUD',
+                    'Ragam ide kegiatan main yang kreatif, aman, dan eksploratif',
+                    'Dilengkapi peta konsep topik, alat bahan, dan pertanyaan pemantik'
+                ]
+            },
+            {
+                id: 'paud-kokurikuler',
+                step: '16',
+                title: 'Perencanaan Kokurikuler PAUD',
+                category: 'paud',
+                categoryLabel: 'Jenjang PAUD',
+                level: 'PAUD / TK',
+                appType: 'AI Generator',
+                isNew: true,
+                keywords: 'paud tk kokurikuler projek p5 profil pelajar karakter anak usia dini',
+                url: 'https://gemini.google.com/share/b44defcf6cdad251bf814bcd4c597324?skid=e14d245d-92e3-4cf0-b7ca-28fba2d8ced4',
+                icon: 'fa-solid fa-puzzle-piece',
+                colorClass: 'from-amber-500 to-rose-500',
+                badgeBg: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300',
+                description: 'Membantu guru PAUD merancang kegiatan kokurikuler dan projek penguatan karakter anak usia dini melalui pengalaman nyata yang bermakna.',
+                features: [
+                    'Tahapan kegiatan permulaan, pengembangan, dan penyimpulan terstruktur',
+                    'Mengembangkan kemandirian, gotong royong, dan kreativitas anak',
+                    'Siap disesuaikan dengan tema lokal dan potensi lingkungan sekolah'
+                ]
+            },
+            {
+                id: 'paud-asesmen',
+                step: '17',
+                title: 'Asesmen Pembelajaran PAUD',
+                category: 'paud',
+                categoryLabel: 'Jenjang PAUD',
+                level: 'PAUD / TK',
+                appType: 'AI Generator',
+                isNew: true,
+                keywords: 'paud tk asesmen anekdot ceklis hasil karya foto berseri observasi',
+                url: 'https://gemini.google.com/share/a9139142abea60f3310eead858b088c5?skid=56895fc1-d6fb-42a0-aae6-8d86c3c90ea1',
+                icon: 'fa-solid fa-clipboard-check',
+                colorClass: 'from-violet-500 to-fuchsia-500',
+                badgeBg: 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300',
+                description: 'Menyusun instrumen asesmen autentik PAUD secara cepat, seperti catatan anekdot, ceklis, foto berseri, dan analisis hasil karya anak.',
+                features: [
+                    'Mendukung format catatan anekdot, ceklis, dan penilaian hasil karya',
+                    'Merangkai kalimat umpan balik dan refleksi guru yang konstruktif',
+                    'Memudahkan pemantauan tumbuh kembang dan capaian fase fondasi'
+                ]
+            },
+            {
+                id: 'rapor-paud',
+                step: '18',
+                title: 'Pengolahan Nilai dan Rapor PAUD',
+                category: 'paud',
+                categoryLabel: 'Jenjang PAUD',
+                level: 'PAUD / TK',
+                appType: 'Web App',
+                isNew: true,
+                keywords: 'paud tk kb rapor nilai narasi capaian tumbuh kembang laporan semester',
+                url: 'https://belajarituseru39-gif.github.io/rapor-paud/',
+                icon: 'fa-solid fa-child-reaching',
+                colorClass: 'from-pink-500 to-rose-600',
+                badgeBg: 'bg-pink-100 text-pink-700 dark:bg-pink-950 dark:text-pink-300',
+                description: 'Aplikasi web praktis untuk mengolah penilaian dan menyusun laporan perkembangan (rapor) peserta didik jenjang PAUD secara rapi dan siap cetak.',
+                features: [
+                    'Aplikasi web ringan untuk rekap nilai dan deskripsi naratif PAUD',
+                    'Mencakup laporan nilai agama, jati diri, dan dasar literasi-STEM',
+                    'Menghemat waktu penyusunan rapor akhir semester bagi guru TK/PAUD'
+                ]
             }
         ];
 
-        // State Variables
+        // Variabel State Aplikasi
         let activeCategory = 'semua';
         let searchQuery = '';
         let favorites = [];
 
-        // Load favorites from localStorage safely
+        // Memuat daftar favorit dari localStorage secara aman
         try {
             const savedFavs = localStorage.getItem('gen_keren_favorites');
             if (savedFavs) {
-                favorites = JSON.parse(savedFavs);
+                const parsed = JSON.parse(savedFavs);
+                if (Array.isArray(parsed)) {
+                    favorites = parsed;
+                }
             }
-        } catch (e) {
+        } catch (err) {
             favorites = [];
         }
 
-        // Render Cards Function
+        /**
+         * Memperbarui seluruh angka penghitung aplikasi di navigasi, hero, dan tombol kategori.
+         */
+        function updateDynamicCounts() {
+            const total = generatorsData.length;
+            const counts = {
+                semua: total,
+                perencanaan: generatorsData.filter(g => g.category === 'perencanaan').length,
+                perangkat: generatorsData.filter(g => g.category === 'perangkat').length,
+                evaluasi: generatorsData.filter(g => g.category === 'evaluasi').length,
+                paud: generatorsData.filter(g => g.category === 'paud').length
+            };
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            };
+
+            setText('navAppCount', total);
+            setText('heroActiveBadge', `${total} Aplikasi Aktif`);
+            setText('statTotalApps', total);
+            setText('copyAllCount', total);
+            setText('pillarCountPerencanaan', `${counts.perencanaan} Alat`);
+            setText('pillarCountPerangkat', `${counts.perangkat} Alat`);
+            setText('pillarCountEvaluasi', `${counts.evaluasi} Alat`);
+            setText('pillarCountPaud', `${counts.paud} Alat`);
+
+            document.querySelectorAll('[data-count]').forEach(span => {
+                const key = span.getAttribute('data-count');
+                if (counts[key] !== undefined) {
+                    span.textContent = counts[key];
+                }
+            });
+        }
+
+        /**
+         * Mengamankan teks dari karakter khusus HTML sebelum dirender ke template literal.
+         * @param {string} value - Teks mentah.
+         * @returns {string} Teks yang aman untuk HTML.
+         */
+        function escapeHtml(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /**
+         * Merender kartu aplikasi sesuai kategori aktif dan kata kunci pencarian.
+         */
         function renderGenerators() {
             const grid = document.getElementById('generatorGrid');
             const emptyState = document.getElementById('emptyState');
             const emptyStateMsg = document.getElementById('emptyStateMsg');
             const favBadge = document.getElementById('favCountBadge');
 
+            if (!grid || !emptyState) return;
             favBadge.textContent = favorites.length;
 
             const filtered = generatorsData.filter(item => {
@@ -849,7 +1114,10 @@
                     !query ||
                     item.title.toLowerCase().includes(query) ||
                     item.description.toLowerCase().includes(query) ||
-                    item.categoryLabel.toLowerCase().includes(query);
+                    item.categoryLabel.toLowerCase().includes(query) ||
+                    (item.level && item.level.toLowerCase().includes(query)) ||
+                    (item.appType && item.appType.toLowerCase().includes(query)) ||
+                    (item.keywords && item.keywords.toLowerCase().includes(query));
 
                 return matchesCategory && matchesSearch;
             });
@@ -860,7 +1128,7 @@
                 if (activeCategory === 'favorit' && favorites.length === 0) {
                     emptyStateMsg.textContent = 'Anda belum menandai aplikasi favorit. Klik ikon bintang pada kartu aplikasi untuk menyimpannya di sini.';
                 } else {
-                    emptyStateMsg.textContent = 'Tidak ditemukan generator yang cocok dengan pencarian Anda. Coba kata kunci lain.';
+                    emptyStateMsg.textContent = 'Tidak ditemukan aplikasi yang cocok dengan pencarian Anda. Coba kata kunci lain seperti PAUD, SMP, SMA, RPP, atau Rapor.';
                 }
                 return;
             }
@@ -869,26 +1137,41 @@
 
             grid.innerHTML = filtered.map(item => {
                 const isFav = favorites.includes(item.id);
+                const newBadge = item.isNew
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-rose-500 text-white shadow-sm">Baru</span>`
+                    : '';
+                const typeBadge = item.appType === 'Web App'
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300"><i class="fa-solid fa-globe text-[9px]"></i> Web App</span>`
+                    : '';
+
                 return `
-                <article class="card-hover bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl flex flex-col justify-between relative group">
+                <article class="card-hover bg-white dark:bg-slate-900 rounded-3xl border ${item.isNew ? 'border-rose-200/90 dark:border-rose-900/60' : 'border-slate-200/90 dark:border-slate-800'} p-6 shadow-sm hover:shadow-xl flex flex-col justify-between relative group">
                     <div>
-                        <!-- Top Row: Icon, Category Badge & Favorite Star -->
+                        <!-- Baris Atas: Ikon, Lencana Kategori/Jenjang & Tombol Favorit -->
                         <div class="flex items-start justify-between gap-3 mb-5">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br ${item.colorClass} text-white flex items-center justify-center text-xl shadow-md">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.colorClass} text-white flex items-center justify-center text-xl shadow-md shrink-0">
                                     <i class="${item.icon}"></i>
                                 </div>
-                                <div>
-                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.badgeBg}">
-                                        ${item.categoryLabel}
-                                    </span>
-                                    <p class="text-xs text-slate-400 dark:text-slate-500 font-semibold mt-0.5">Modul #${item.step}</p>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.badgeBg}">
+                                            ${escapeHtml(item.categoryLabel)}
+                                        </span>
+                                        ${newBadge}
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2 mt-1">
+                                        <p class="text-xs text-slate-400 dark:text-slate-500 font-semibold">Modul #${escapeHtml(item.step)}</p>
+                                        <span class="text-slate-300 dark:text-slate-700">•</span>
+                                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">${escapeHtml(item.level || 'Umum')}</span>
+                                        ${typeBadge}
+                                    </div>
                                 </div>
                             </div>
 
                             <button
                                 onclick="toggleFavorite('${item.id}')"
-                                class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center transition ${isFav ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 text-amber-500' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-50 dark:hover:bg-slate-800'}"
+                                class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0 transition ${isFav ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 text-amber-500' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-50 dark:hover:bg-slate-800'}"
                                 title="${isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}"
                                 aria-label="Simpan ke Favorit"
                             >
@@ -896,19 +1179,19 @@
                             </button>
                         </div>
 
-                        <!-- Title & Description -->
+                        <!-- Judul & Deskripsi -->
                         <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition mb-2">
-                            ${item.title}
+                            ${escapeHtml(item.title)}
                         </h3>
                         <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                            ${item.description}
+                            ${escapeHtml(item.description)}
                         </p>
                     </div>
 
-                    <!-- Card Footer Actions -->
+                    <!-- Aksi Footer Kartu -->
                     <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2">
                         <a
-                            href="${item.url}"
+                            href="${escapeHtml(item.url)}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-brand-600/20 transition"
@@ -918,7 +1201,7 @@
                         </a>
 
                         <button
-                            onclick="copyTextToClipboard('${item.url}', 'Link ${item.title} berhasil disalin!')"
+                            onclick="copyAppLink('${item.id}')"
                             class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition"
                             title="Salin Link Aplikasi"
                             aria-label="Salin Link Aplikasi"
@@ -940,21 +1223,34 @@
             }).join('');
         }
 
-        // Filter by Category
+        /**
+         * Mengubah filter kategori aktif dan memperbarui gaya visual tombol kategori.
+         * @param {string} category - Kunci kategori yang dipilih.
+         */
         function filterByCategory(category) {
             activeCategory = category;
             const buttons = document.querySelectorAll('.cat-btn');
             buttons.forEach(btn => {
-                if (btn.getAttribute('data-cat') === category) {
-                    btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-brand-600 text-white shadow-md shadow-brand-600/20';
+                const btnCat = btn.getAttribute('data-cat');
+                if (btnCat === category) {
+                    const activeColor = btnCat === 'paud'
+                        ? 'bg-rose-600 shadow-rose-600/20'
+                        : 'bg-brand-600 shadow-brand-600/20';
+                    btn.className = `cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${activeColor} text-white shadow-md`;
+                    // Mengubah warna ikon agar kontras di atas latar berwarna
+                    const icon = btn.querySelector('i');
+                    if (icon) icon.classList.add('text-white');
                 } else {
-                    btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-400';
+                    const hoverBorder = btnCat === 'paud' ? 'hover:border-rose-400' : 'hover:border-brand-400';
+                    btn.className = `cat-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 ${hoverBorder}`;
+                    const icon = btn.querySelector('i');
+                    if (icon) icon.classList.remove('text-white');
                 }
             });
             renderGenerators();
         }
 
-        // Search Handler
+        /** Menangani perubahan kata kunci pencarian. */
         function handleSearch(val) {
             searchQuery = val;
             const clearBtn = document.getElementById('clearSearchBtn');
@@ -966,6 +1262,7 @@
             renderGenerators();
         }
 
+        /** Mengosongkan input pencarian dan memfokuskan kembali. */
         function clearSearch() {
             const input = document.getElementById('searchInput');
             input.value = '';
@@ -973,15 +1270,18 @@
             input.focus();
         }
 
+        /** Mengembalikan pencarian dan kategori ke posisi awal. */
         function resetFilters() {
             clearSearch();
             filterByCategory('semua');
         }
 
-        // Favorite Toggle
+        /** Menambah atau menghapus aplikasi dari daftar favorit. */
         function toggleFavorite(id) {
-            const index = favorites.indexOf(id);
             const item = generatorsData.find(g => g.id === id);
+            if (!item) return;
+
+            const index = favorites.indexOf(id);
             if (index > -1) {
                 favorites.splice(index, 1);
                 showToast(`${item.title} dihapus dari favorit`, 'info');
@@ -989,28 +1289,39 @@
                 favorites.push(id);
                 showToast(`${item.title} disimpan ke favorit!`, 'success');
             }
+
             try {
                 localStorage.setItem('gen_keren_favorites', JSON.stringify(favorites));
-            } catch (e) {}
+            } catch (err) {
+                // Abaikan jika penyimpanan lokal dibatasi
+            }
             renderGenerators();
         }
 
-        // Modal Detail Functions
+        /** Menyalin URL aplikasi berdasarkan ID item. */
+        function copyAppLink(id) {
+            const item = generatorsData.find(g => g.id === id);
+            if (!item) return;
+            copyTextToClipboard(item.url, `Link ${item.title} berhasil disalin!`);
+        }
+
+        /** Membuka modal rincian fitur dan tautan aplikasi. */
         function openModal(id) {
             const item = generatorsData.find(g => g.id === id);
             if (!item) return;
 
             document.getElementById('modalCategory').textContent = item.categoryLabel;
+            document.getElementById('modalLevel').textContent = item.level || 'Umum';
             document.getElementById('modalTitle').textContent = item.title;
             document.getElementById('modalDesc').textContent = item.description;
             document.getElementById('modalIcon').className = item.icon;
-            document.getElementById('modalIconBox').className = `w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-md bg-gradient-to-br ${item.colorClass}`;
+            document.getElementById('modalIconBox').className = `w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-md shrink-0 bg-gradient-to-br ${item.colorClass}`;
 
             const featuresList = document.getElementById('modalFeatures');
             featuresList.innerHTML = item.features.map(f => `
                 <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
-                    <span>${f}</span>
+                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs shrink-0"></i>
+                    <span>${escapeHtml(f)}</span>
                 </li>
             `).join('');
 
@@ -1031,6 +1342,7 @@
             }, 10);
         }
 
+        /** Menutup modal detail aplikasi dengan animasi transisi. */
         function closeModal() {
             const modal = document.getElementById('appModal');
             const content = document.getElementById('appModalContent');
@@ -1043,14 +1355,28 @@
             }, 200);
         }
 
-        // Close modal when clicking outside
-        document.getElementById('appModal').addEventListener('click', function(e) {
+        // Menutup modal ketika area luar modal diklik
+        document.getElementById('appModal').addEventListener('click', function (e) {
             if (e.target === this) {
                 closeModal();
             }
         });
 
-        // Clipboard Copy Helper (Uses document.execCommand('copy') for iframe compatibility)
+        // Menutup modal dengan tombol Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('appModal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            }
+        });
+
+        /**
+         * Menyalin teks ke clipboard menggunakan fallback textarea agar kompatibel di dalam iframe.
+         * @param {string} text - Teks yang akan disalin.
+         * @param {string} successMessage - Pesan notifikasi saat berhasil.
+         */
         function copyTextToClipboard(text, successMessage) {
             const textArea = document.createElement('textarea');
             textArea.value = text;
@@ -1062,27 +1388,51 @@
             textArea.select();
 
             try {
-                document.execCommand('copy');
-                showToast(successMessage || 'Teks berhasil disalin ke clipboard!', 'success');
+                const copied = document.execCommand('copy');
+                if (copied) {
+                    showToast(successMessage || 'Teks berhasil disalin ke clipboard!', 'success');
+                } else {
+                    throw new Error('Perintah salin ditolak browser.');
+                }
             } catch (err) {
                 showToast('Gagal menyalin teks secara otomatis.', 'error');
+            } finally {
+                document.body.removeChild(textArea);
             }
-
-            document.body.removeChild(textArea);
         }
 
-        // Copy All 12 Links formatted nicely for WhatsApp / Teacher Group sharing
+        /**
+         * Menyalin seluruh daftar 18 tautan aplikasi terstruktur per kategori untuk dibagikan ke WhatsApp.
+         */
         function copyAllLinks() {
             const header = `*GEN KEREN - Administrasi Pembelajaran Otomatis*\nOleh: Abdul Rahmat, S.Pd (SD Negeri 011 Balikpapan Tengah)\nNo. Telp/WA: 081351767574\n\n`;
-            const body = generatorsData.map((g, idx) => `${idx + 1}. *${g.title}*\n${g.url}`).join('\n\n');
-            copyTextToClipboard(header + body, 'Daftar lengkap 12 link GEN KEREN berhasil disalin! Siap dibagikan ke grup guru.');
+
+            const sections = [
+                { key: 'perencanaan', title: '📌 PERENCANAAN KURIKULUM' },
+                { key: 'perangkat', title: '📚 RPP & PERANGKAT AJAR' },
+                { key: 'evaluasi', title: '📊 ASESMEN, JURNAL & PENGOLAHAN NILAI' },
+                { key: 'paud', title: '🧸 APLIKASI PEMBELAJARAN & RAPOR PAUD' }
+            ];
+
+            let num = 1;
+            const body = sections.map(section => {
+                const items = generatorsData.filter(g => g.category === section.key);
+                const lines = items.map(g => `${num++}. *${g.title}* (${g.level})\n${g.url}`).join('\n\n');
+                return `${section.title}\n${lines}`;
+            }).join('\n\n---\n\n');
+
+            copyTextToClipboard(
+                header + body,
+                `Daftar lengkap ${generatorsData.length} link GEN KEREN berhasil disalin! Siap dibagikan ke grup guru.`
+            );
         }
 
-        // Custom Toast Notification
+        /** Menampilkan notifikasi toast di sudut kanan bawah layar. */
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
+            if (!container) return;
 
+            const toast = document.createElement('div');
             const iconClass = type === 'success'
                 ? 'fa-solid fa-circle-check text-emerald-400'
                 : type === 'info'
@@ -1092,7 +1442,7 @@
             toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 dark:border-slate-200 transform translate-y-3 opacity-0 transition-all duration-300 max-w-sm';
             toast.innerHTML = `
                 <i class="${iconClass} text-base shrink-0"></i>
-                <span>${message}</span>
+                <span>${escapeHtml(message)}</span>
             `;
 
             container.appendChild(toast);
@@ -1107,7 +1457,7 @@
             }, 3200);
         }
 
-        // Dark Mode Toggle
+        /** Mengganti tema terang / gelap dan menyimpannya ke localStorage. */
         function toggleDarkMode() {
             const html = document.documentElement;
             const icon = document.getElementById('themeIcon');
@@ -1116,10 +1466,12 @@
             icon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
             try {
                 localStorage.setItem('gen_keren_theme', isDark ? 'dark' : 'light');
-            } catch (e) {}
+            } catch (err) {
+                // Abaikan jika localStorage tidak tersedia
+            }
         }
 
-        // Mobile Menu Toggle
+        /** Membuka atau menutup menu navigasi di layar mobile. */
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             const icon = document.getElementById('mobileMenuIcon');
@@ -1127,19 +1479,21 @@
             icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
         }
 
-        // Initialization on Load
+        // Inisialisasi saat halaman selesai dimuat
         window.onload = function () {
             document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-            // Check saved theme
             try {
                 const savedTheme = localStorage.getItem('gen_keren_theme');
                 if (savedTheme === 'dark') {
                     document.documentElement.classList.add('dark');
                     document.getElementById('themeIcon').className = 'fa-solid fa-sun text-amber-400';
                 }
-            } catch (e) {}
+            } catch (err) {
+                // Gunakan tema default terang jika penyimpanan lokal dibatasi
+            }
 
+            updateDynamicCounts();
             renderGenerators();
         };
     </script>
